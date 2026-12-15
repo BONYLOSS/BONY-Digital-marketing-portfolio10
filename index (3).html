@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BONY | Digital Marketing Strategist, SEO Specialist & Meta Ads Expert</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            indigo: '#4F46E5',
+                            purple: '#7C3AED',
+                            pink: '#EC4899',
+                            orange: '#F97316',
+                            teal: '#0D9488',
+                            dark: '#0F172A'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom gradient text and glass utilities */
+        .gradient-text {
+            background: linear-gradient(135deg, #4F46E5 0%, #EC4899 50%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #4F46E5, #EC4899);
+            border-radius: 9999px;
+        }
+
+        /* --- RICH INTERACTIVE HOVER EFFECTS --- */
+        
+        /* 1. Navigation Link Animated Gradient Underline */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2.5px;
+            background: linear-gradient(90deg, #4F46E5, #EC4899, #F97316);
+            border-radius: 9999px;
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* 2. CTA Button Shimmer Sweep & Glow */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+        }
+        .btn-glow:hover::before {
+            left: 140%;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 12px 28px -6px rgba(99, 102, 241, 0.55), 0 8px 18px -6px rgba(236, 72, 153, 0.45);
+        }
+
+        /* 3. Glowing Animated Border & 3D Tilt Card */
+        .tilt-card {
+            transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+            transform-style: preserve-3d;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.35), 0 0 30px rgba(236, 72, 153, 0.25);
+        }
+
+        /* 4. Service & Metric Cards Neon Lift + Shimmer */
+        .hover-card-lift {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .hover-card-lift::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.7s ease;
+            pointer-events: none;
+        }
+        .hover-card-lift:hover::after {
+            transform: translateX(100%);
+        }
+        .hover-card-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(79, 70, 229, 0.18), 0 8px 16px -6px rgba(236, 72, 153, 0.12);
+        }
+
+        /* 5. Social Icon Pop & Glow */
+        .social-pop {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .social-pop:hover {
+            transform: translateY(-4px) scale(1.12) rotate(4deg);
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+        }
+
+        /* --- CUSTOM CURSOR & INTERACTIVE SPOTLIGHT EFFECTS --- */
+        @media (hover: hover) and (pointer: fine) {
+            body.custom-cursor-active,
+            body.custom-cursor-active a,
+            body.custom-cursor-active button,
+            body.custom-cursor-active select,
+            body.custom-cursor-active input,
+            body.custom-cursor-active textarea,
+            body.custom-cursor-active [role="button"] {
+                cursor: none !important;
+            }
+        }
+
+        /* Dual-Layer Follower Cursor */
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #4F46E5, #EC4899);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+        }
+
+        #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            border: 2px solid rgba(79, 70, 229, 0.55);
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(79, 70, 229, 0.02) 70%);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.3s ease,
+                        border-color 0.3s ease,
+                        opacity 0.25s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        /* Hover Morph State */
+        #cursor-ring.cursor-hover {
+            width: 56px;
+            height: 56px;
+            border-color: #EC4899;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.16) 0%, rgba(79, 70, 229, 0.08) 100%);
+            box-shadow: 0 0 22px rgba(236, 72, 153, 0.3);
+        }
+        #cursor-dot.cursor-hover {
+            width: 5px;
+            height: 5px;
+            background: #F97316;
+        }
+
+        /* Contextual Pill Badge State */
+        #cursor-ring.cursor-badge {
+            width: 84px;
+            height: 34px;
+            border-radius: 9999px;
+            border-color: rgba(255, 255, 255, 0.85);
+            background: linear-gradient(135deg, #4F46E5 0%, #EC4899 60%, #F97316 100%);
+            box-shadow: 0 10px 25px -4px rgba(79, 70, 229, 0.55), 0 4px 12px rgba(236, 72, 153, 0.45);
+        }
+        #cursor-dot.cursor-badge {
+            opacity: 0;
+        }
+
+        #cursor-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: scale(0.75);
+            transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+        #cursor-ring.cursor-badge #cursor-label {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Click Shrink State */
+        #cursor-ring.cursor-click {
+            transform: translate(-50%, -50%) scale(0.8);
+            border-color: #F97316;
+        }
+        #cursor-dot.cursor-click {
+            transform: translate(-50%, -50%) scale(1.6);
+        }
+
+        /* Card Cursor Spotlight Glow */
+        .hover-card-lift::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+                rgba(79, 70, 229, 0.14),
+                rgba(236, 72, 153, 0.09) 40%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hover-card-lift:hover::before {
+            opacity: 1;
+        }
+
+        .case-card {
+            position: relative;
+        }
+        .case-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                460px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+                rgba(236, 72, 153, 0.22),
+                rgba(79, 70, 229, 0.14) 45%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .case-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Particle Canvas Overlay */
+        #cursor-particles {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        /* --- SPIDER CURSOR ANIMATION STYLES --- */
+        #spider-web-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9995;
+        }
+
+        #spider-cursor-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 76px;
+            height: 76px;
+            pointer-events: none;
+            z-index: 9996;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+            filter: drop-shadow(0 8px 16px rgba(79, 70, 229, 0.28)) drop-shadow(0 0 8px rgba(236, 72, 153, 0.2));
+        }
+
+        #spider-cursor-wrapper.spider-hidden {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        @keyframes spiderIdleBreathing {
+            0%, 100% {
+                transform: scale(1) translateY(0px);
+            }
+            50% {
+                transform: scale(1.045) translateY(-1.5px);
+            }
+        }
+
+        .spider-idle-breathe {
+            animation: spiderIdleBreathing 2.4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Articulated leg group pivots */
+        .spider-leg-pivot {
+            transform-origin: 38px 38px;
+            transition: transform 0.08s linear;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-pink-500 selection:text-white">
+
+    <!-- Spider Web Canvas & Animated SVG Spider (Desktop Fine Pointer Only) -->
+    <canvas id="spider-web-canvas" class="hidden md:block"></canvas>
+    <div id="spider-cursor-wrapper" class="hidden md:flex items-center justify-center" aria-hidden="true">
+        <svg id="spider-svg" viewBox="0 0 76 76" width="76" height="76" class="w-full h-full overflow-visible">
+            <defs>
+                <linearGradient id="spiderBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0F172A" />
+                    <stop offset="55%" stop-color="#4F46E5" />
+                    <stop offset="100%" stop-color="#EC4899" />
+                </linearGradient>
+                <linearGradient id="spiderLegGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1E1B4B" />
+                    <stop offset="100%" stop-color="#EC4899" />
+                </linearGradient>
+            </defs>
+
+            <g id="spider-body-group" class="spider-idle-breathe">
+                <!-- Back-to-Front Articulated Legs (8 Legs: 4 Left, 4 Right) -->
+                <!-- Left Legs (L1 front to L4 back) -->
+                <g id="leg-l1" class="spider-leg-pivot">
+                    <path id="leg-l1-path" d="M 34 34 Q 20 16 10 20 Q 4 24 2 34" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="2" cy="34" r="1.5" fill="#EC4899" />
+                </g>
+                <g id="leg-l2" class="spider-leg-pivot">
+                    <path id="leg-l2-path" d="M 33 37 Q 16 28 7 35 Q 2 40 3 50" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="3" cy="50" r="1.5" fill="#EC4899" />
+                </g>
+                <g id="leg-l3" class="spider-leg-pivot">
+                    <path id="leg-l3-path" d="M 33 40 Q 17 42 9 52 Q 5 58 8 67" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="8" cy="67" r="1.4" fill="#8B5CF6" />
+                </g>
+                <g id="leg-l4" class="spider-leg-pivot">
+                    <path id="leg-l4-path" d="M 35 43 Q 22 54 17 65 Q 15 71 21 75" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.3" stroke-linecap="round" />
+                    <circle cx="21" cy="75" r="1.4" fill="#8B5CF6" />
+                </g>
+
+                <!-- Right Legs (R1 front to R4 back) -->
+                <g id="leg-r1" class="spider-leg-pivot">
+                    <path id="leg-r1-path" d="M 42 34 Q 56 16 66 20 Q 72 24 74 34" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="74" cy="34" r="1.5" fill="#EC4899" />
+                </g>
+                <g id="leg-r2" class="spider-leg-pivot">
+                    <path id="leg-r2-path" d="M 43 37 Q 60 28 69 35 Q 74 40 73 50" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="73" cy="50" r="1.5" fill="#EC4899" />
+                </g>
+                <g id="leg-r3" class="spider-leg-pivot">
+                    <path id="leg-r3-path" d="M 43 40 Q 59 42 67 52 Q 71 58 68 67" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="68" cy="67" r="1.4" fill="#8B5CF6" />
+                </g>
+                <g id="leg-r4" class="spider-leg-pivot">
+                    <path id="leg-r4-path" d="M 41 43 Q 54 54 59 65 Q 61 71 55 75" fill="none" stroke="url(#spiderLegGrad)" stroke-width="2.3" stroke-linecap="round" />
+                    <circle cx="55" cy="75" r="1.4" fill="#8B5CF6" />
+                </g>
+
+                <!-- Abdomen (Rear Body) -->
+                <ellipse cx="38" cy="46" rx="9.5" ry="12" fill="url(#spiderBodyGrad)" stroke="#F8FAFC" stroke-opacity="0.35" stroke-width="1" />
+                <!-- Subtle Brand Pattern on Abdomen -->
+                <path d="M 34 43 L 38 48 L 42 43" fill="none" stroke="#F472B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                <circle cx="38" cy="52" r="1.6" fill="#FBBF24" opacity="0.85" />
+
+                <!-- Cephalothorax (Head / Front Body) -->
+                <ellipse cx="38" cy="31" rx="6.8" ry="6.2" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.5" stroke-width="1" />
+
+                <!-- Spider Eyes (Pointing Upward Toward Front of Spider) -->
+                <circle cx="35.3" cy="26.5" r="1.8" fill="#38BDF8" />
+                <circle cx="40.7" cy="26.5" r="1.8" fill="#38BDF8" />
+                <circle cx="35.6" cy="26.1" r="0.65" fill="#FFFFFF" />
+                <circle cx="41.0" cy="26.1" r="0.65" fill="#FFFFFF" />
+                <circle cx="33.2" cy="28" r="1.15" fill="#F472B6" />
+                <circle cx="42.8" cy="28" r="1.15" fill="#F472B6" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- Custom Cursor & Sparkle Trail Elements (Desktop Fine Pointer Only) -->
+    <canvas id="cursor-particles" class="hidden md:block"></canvas>
+    <div id="cursor-ring" class="hidden md:flex"><span id="cursor-label"></span></div>
+    <div id="cursor-dot" class="hidden md:block"></div>
+
+    <!-- Background Decorative Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-orange-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-card shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2.5 group">
+                    <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center text-white font-display font-extrabold text-xl shadow-lg group-hover:scale-105 transition-transform">
+                        B
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-wide text-slate-900">BONY<span class="text-pink-600">.</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-indigo-600 -mt-1">Growth Strategist</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#home" class="nav-link text-sm font-semibold text-slate-700 hover:text-indigo-600 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-sm font-semibold text-slate-700 hover:text-indigo-600 transition-colors">About Me</a>
+                    <a href="#services" class="nav-link text-sm font-semibold text-slate-700 hover:text-indigo-600 transition-colors">Services</a>
+                    <a href="#portfolio" class="nav-link text-sm font-semibold text-slate-700 hover:text-indigo-600 transition-colors">Case Studies</a>
+                    <a href="#reviews" class="nav-link text-sm font-semibold text-slate-700 hover:text-indigo-600 transition-colors">Client Reviews</a>
+                    <a href="#blog" class="nav-link text-sm font-semibold text-slate-700 hover:text-indigo-600 transition-colors">Blog</a>
+                    <button id="spider-toggle-btn" type="button" aria-pressed="true" title="Toggle Spider Cursor Animation" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900 hover:bg-indigo-950 text-white text-xs font-bold border border-indigo-500/40 hover:border-pink-400 shadow-sm transition-all duration-300 hover:-translate-y-0.5">
+                        <i id="spider-toggle-icon" class="fas fa-spider text-pink-400"></i>
+                        <span id="spider-toggle-text">Spider: ON</span>
+                    </button>
+                    <a href="#contact" class="btn-glow px-5 py-2.5 rounded-full gradient-bg text-white text-sm font-semibold shadow-md hover:-translate-y-0.5">
+                        Contact BONY
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Home</a>
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">About Me</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Services</a>
+            <a href="#portfolio" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Case Studies</a>
+            <a href="#reviews" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Client Reviews</a>
+            <a href="#blog" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Blog</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block text-center w-full py-3 rounded-xl gradient-bg text-white font-semibold shadow-md">Let's Work Together</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HOME / HERO SECTION -->
+    <section id="home" class="pt-12 pb-20 lg:pt-20 lg:pb-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Available for Worldwide Projects & All Niches</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Turning Clicks Into <br class="hidden sm:inline">
+                        <span class="gradient-text">Predictable Revenue</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-semibold text-slate-700">
+                        Hi, I'm <span class="text-indigo-600 font-extrabold tracking-wide">BONY</span> — Digital Marketing Strategist, SEO Specialist & Meta Ads Expert.
+                    </p>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        I help E-commerce brands, Real Estate agencies, Local Businesses, and global startups scale rapidly through data-driven Meta & Google Ads, high-converting SEO, and full-funnel content strategies.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#portfolio" data-cursor-text="Explore" class="btn-glow group w-full sm:w-auto px-8 py-4 rounded-2xl gradient-bg text-white font-bold text-base shadow-lg shadow-indigo-500/30 hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <span>View Case Studies</span>
+                            <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform duration-300"></i>
+                        </a>
+                        <a href="#contact" data-cursor-text="Let's Talk" class="group w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-slate-800 border-2 border-slate-200 hover:border-indigo-500 hover:text-indigo-600 hover:bg-indigo-50/40 font-bold text-base shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane text-pink-500 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-300"></i>
+                            <span>Hire BONY</span>
+                        </a>
+                    </div>
+
+                    <!-- Social Quick Strip -->
+                    <div class="pt-4 flex items-center justify-center lg:justify-start space-x-4 text-slate-500">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Connect with BONY:</span>
+                        <a href="https://www.facebook.com/bfbony222" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-pop w-9 h-9 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://youtube.com/@bonysvlog?si=ibxDyGNZ4vuJmdRY" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-pop w-9 h-9 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center text-red-600 hover:bg-red-600 hover:text-white">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" onclick="showToast('LinkedIn profile link will be updated soon!'); return false;" aria-label="LinkedIn" title="LinkedIn" class="social-pop w-9 h-9 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center text-sky-700 hover:bg-sky-700 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" onclick="showToast('Instagram profile link will be updated soon!'); return false;" aria-label="Instagram" title="Instagram" class="social-pop w-9 h-9 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center text-pink-600 hover:bg-pink-600 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Creative Visual Card with BONY's Photo -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md animate-float">
+                        <!-- Main Profile / Growth Card -->
+                        <div class="tilt-card group rounded-3xl p-3 bg-gradient-to-tr from-indigo-500 via-pink-500 to-orange-400 shadow-2xl">
+                            <div class="bg-white rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                                <!-- Profile Photo Frame -->
+                                <div class="flex items-center space-x-4 mb-6">
+                                    <div class="relative shrink-0 overflow-hidden rounded-2xl border-4 border-indigo-100 group-hover:border-pink-400 transition-colors duration-300 shadow-md">
+                                        <img src="795861488_1092054073556242_8836845619707350049_n (1).png" onerror="this.src='https://placehold.co/200x200/4F46E5/FFFFFF?text=BONY'" alt="BONY - Digital Marketing Strategist" class="w-20 h-20 sm:w-24 sm:h-24 object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                                        <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white" title="Available for Work"></span>
+                                    </div>
+                                    <div>
+                                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold group-hover:bg-emerald-500 group-hover:text-white transition-colors">Verified Expert</span>
+                                        <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-1 tracking-wide group-hover:text-indigo-600 transition-colors">BONY</h3>
+                                        <p class="text-xs font-semibold text-indigo-600">Digital Marketing Strategist</p>
+                                    </div>
+                                </div>
+
+                                <!-- Live Campaign Performance Mockup -->
+                                <div class="space-y-4">
+                                    <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 flex items-center justify-between hover:scale-[1.03] hover:shadow-md hover:border-indigo-300 transition-all duration-300 cursor-default">
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-500 uppercase">Meta Ads Return</p>
+                                            <p class="font-display font-extrabold text-2xl text-indigo-600">4.2x ROAS</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-md">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100 flex items-center justify-between hover:scale-[1.03] hover:shadow-md hover:border-emerald-300 transition-all duration-300 cursor-default">
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-500 uppercase">Organic SEO Growth</p>
+                                            <p class="font-display font-extrabold text-2xl text-emerald-600">+215% Traffic</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xl shadow-md">
+                                            <i class="fas fa-magnifying-glass-chart"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-gradient-to-r from-orange-50 to-pink-50 border border-orange-100 flex items-center justify-between hover:scale-[1.03] hover:shadow-md hover:border-pink-300 transition-all duration-300 cursor-default">
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-500 uppercase">Lead Generation</p>
+                                            <p class="font-display font-extrabold text-2xl text-pink-600">3.5x Conversions</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-pink-500 to-orange-500 text-white flex items-center justify-center text-xl shadow-md">
+                                            <i class="fas fa-bullseye"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-5 -left-6 bg-slate-900 hover:bg-indigo-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 hover:border-amber-400 hover:scale-110 transition-all duration-300 cursor-pointer">
+                            <div class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center font-bold">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold">ROI-Focused</p>
+                                <p class="text-[11px] text-slate-300">All Niches Covered</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metrics Banner -->
+            <div class="mt-16 lg:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="hover-card-lift glass-card rounded-3xl p-6 text-center shadow-sm border-t-4 border-indigo-500 group">
+                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-indigo-600 group-hover:scale-110 transition-transform duration-300">4x+</p>
+                    <p class="text-sm font-semibold text-slate-600 mt-1">Average Paid Ads ROAS</p>
+                </div>
+                <div class="hover-card-lift glass-card rounded-3xl p-6 text-center shadow-sm border-t-4 border-emerald-500 group">
+                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-600 group-hover:scale-110 transition-transform duration-300">200%+</p>
+                    <p class="text-sm font-semibold text-slate-600 mt-1">Organic Traffic Growth</p>
+                </div>
+                <div class="hover-card-lift glass-card rounded-3xl p-6 text-center shadow-sm border-t-4 border-pink-500 group">
+                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-pink-600 group-hover:scale-110 transition-transform duration-300">120+</p>
+                    <p class="text-sm font-semibold text-slate-600 mt-1">Campaigns Scaled</p>
+                </div>
+                <div class="hover-card-lift glass-card rounded-3xl p-6 text-center shadow-sm border-t-4 border-orange-500 group">
+                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-orange-500 group-hover:scale-110 transition-transform duration-300">100%</p>
+                    <p class="text-sm font-semibold text-slate-600 mt-1">Niche Adaptability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: BONY Portrait & Niches -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Framed Portrait Card -->
+                    <div class="tilt-card group relative rounded-3xl p-2.5 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 shadow-xl">
+                        <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/4.3]">
+                            <img src="795861488_1092054073556242_8836845619707350049_n (1).png" onerror="this.src='https://placehold.co/500x550/4F46E5/FFFFFF?text=BONY'" alt="BONY Portrait" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/20 to-transparent group-hover:from-indigo-950/90 transition-colors duration-500"></div>
+                            <div class="absolute bottom-5 left-5 right-5 text-white transform group-hover:-translate-y-1 transition-transform duration-300">
+                                <span class="px-3 py-1 rounded-full bg-pink-600 text-[11px] font-bold uppercase tracking-wider shadow">Meet Your Strategist</span>
+                                <h3 class="font-display font-extrabold text-2xl mt-2 tracking-wide">BONY</h3>
+                                <p class="text-xs text-slate-300">Digital Marketing Strategist • SEO & Meta Ads Expert</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Niches Box -->
+                    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 sm:p-7 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/20 rounded-full blur-2xl"></div>
+                        <h4 class="font-display text-lg font-bold mb-2">Industries & Niches I Scale</h4>
+                        <p class="text-slate-300 text-xs leading-relaxed mb-4">
+                            I partner with businesses of all sizes across every industry vertical:
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs font-medium">
+                            <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:translate-x-1 px-3 py-2 rounded-xl transition-all duration-300 cursor-default">
+                                <i class="fas fa-shopping-bag text-orange-400"></i>
+                                <span>E-Commerce</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:translate-x-1 px-3 py-2 rounded-xl transition-all duration-300 cursor-default">
+                                <i class="fas fa-building text-sky-400"></i>
+                                <span>Real Estate</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:translate-x-1 px-3 py-2 rounded-xl transition-all duration-300 cursor-default">
+                                <i class="fas fa-store text-emerald-400"></i>
+                                <span>Local Businesses</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:translate-x-1 px-3 py-2 rounded-xl transition-all duration-300 cursor-default">
+                                <i class="fas fa-laptop-code text-pink-400"></i>
+                                <span>SaaS & Tech</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:translate-x-1 px-3 py-2 rounded-xl transition-all duration-300 cursor-default">
+                                <i class="fas fa-graduation-cap text-amber-400"></i>
+                                <span>EdTech & Coaches</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:translate-x-1 px-3 py-2 rounded-xl transition-all duration-300 cursor-default">
+                                <i class="fas fa-heartbeat text-rose-400"></i>
+                                <span>Health & Beauty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Bio & Skill Bars -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-sm font-bold uppercase tracking-widest text-indigo-600">About BONY</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                            Data-Driven Strategist Focused on <span class="gradient-text">Measurable ROI</span>
+                        </h2>
+                    </div>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        I'm <strong class="text-slate-900">BONY</strong>, a dedicated Digital Marketing Strategist, SEO Specialist, and Meta Ads Expert. Instead of chasing vanity metrics like empty likes or impressions, I engineer complete marketing funnels that attract high-intent buyers, lower acquisition costs, and maximize your Return on Ad Spend (ROAS).
+                    </p>
+
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Whether you need an aggressive Facebook & Instagram ad campaign to scale an online store, technical & content SEO to dominate Google rankings, or automated email sequences to boost customer retention—I bring clarity, creativity, and proven execution to your brand across any niche.
+                    </p>
+
+                    <!-- Core Skill Progress Bars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span class="text-slate-800">Meta Ads (Facebook & IG)</span>
+                                <span class="text-indigo-600">96%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span class="text-slate-800">Search Engine Optimization (SEO)</span>
+                                <span class="text-emerald-600">94%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full" style="width: 94%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span class="text-slate-800">Google Ads (Search & Shopping)</span>
+                                <span class="text-orange-500">90%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span class="text-slate-800">Content & Email Marketing</span>
+                                <span class="text-pink-600">92%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-pink-500 to-rose-500 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Pills -->
+                    <div class="pt-4 flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-bold border border-indigo-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default shadow-xs">
+                            <i class="fas fa-check mr-1.5"></i> Pixel & CAPI Tracking
+                        </span>
+                        <span class="px-4 py-2 rounded-xl bg-pink-50 hover:bg-pink-600 text-pink-700 hover:text-white text-xs font-bold border border-pink-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default shadow-xs">
+                            <i class="fas fa-check mr-1.5"></i> A/B Creative Testing
+                        </span>
+                        <span class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold border border-emerald-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default shadow-xs">
+                            <i class="fas fa-check mr-1.5"></i> Technical & Local SEO
+                        </span>
+                        <span class="px-4 py-2 rounded-xl bg-orange-50 hover:bg-orange-500 text-orange-700 hover:text-white text-xs font-bold border border-orange-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default shadow-xs">
+                            <i class="fas fa-check mr-1.5"></i> Full-Funnel Scaling
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold uppercase tracking-widest text-pink-600">What I Do Best</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                    Full-Stack Digital Marketing <span class="gradient-text">Services</span>
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Customized strategies built by BONY to capture attention, generate qualified leads, and multiply your revenue.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1: SEO -->
+                <div class="hover-card-lift group bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-emerald-400">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm">
+                        <i class="fas fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-emerald-600 transition-colors mb-3">Search Engine Optimization (SEO)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Dominate Google Page 1 with comprehensive Technical SEO, On-Page optimization, high-authority backlink building, and Local SEO strategies.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> Keyword & Competitor Research</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> Technical Site Audits & Speed</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> Local GBP Ranking</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: Meta Ads -->
+                <div class="hover-card-lift group bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-indigo-400">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-indigo-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm">
+                        <i class="fab fa-meta"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-indigo-600 transition-colors mb-3">Meta Ads (Facebook & Instagram)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        High-converting ad creatives, precision audience targeting, Pixel/CAPI tracking, and full-funnel retargeting engineered for 4x+ ROAS.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-500"></i> Full-Funnel Campaign Architecture</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-500"></i> A/B Creative & Copy Testing</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-500"></i> Pixel & Conversion API Setup</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Google Ads -->
+                <div class="hover-card-lift group bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-orange-400">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-orange-500 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-orange-600 transition-colors mb-3">Google Ads (PPC & Shopping)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Capture high-intent customers the exact moment they search for your products or services using Search, Performance Max, and YouTube Ads.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-orange-500"></i> High-Intent Search Campaigns</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-orange-500"></i> Google Shopping & PMax</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-orange-500"></i> Negative Keyword Optimization</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Content Marketing -->
+                <div class="hover-card-lift group bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-pink-400">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-pink-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-pink-600 transition-colors mb-3">Content Marketing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Persuasive ad copy, SEO-optimized blog articles, and brand storytelling that build authority and turn cold prospects into loyal buyers.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-pink-500"></i> Conversion Copywriting</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-pink-500"></i> SEO Pillar Content & Blogs</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-pink-500"></i> Video Scripts & Hooks</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5: Email Marketing -->
+                <div class="hover-card-lift group bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-purple-400">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-purple-600 transition-colors mb-3">Email Marketing & Automation</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Turn your subscriber list into a 24/7 revenue engine with automated welcome series, abandoned cart recovery, and segmented newsletters.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-purple-500"></i> Klaviyo & Mailchimp Flows</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-purple-500"></i> Abandoned Cart Recovery</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-purple-500"></i> High-Open-Rate Campaigns</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6: Social Media Management -->
+                <div class="hover-card-lift group bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-sky-400">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-sky-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm">
+                        <i class="fas fa-share-nodes"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-sky-600 transition-colors mb-3">Social Media Management</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Build a vibrant, engaged community across Facebook, Instagram, YouTube, and LinkedIn with consistent branding and content calendars.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-sky-500"></i> Monthly Content Strategy</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-sky-500"></i> Reels & Short-Form Growth</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-sky-500"></i> Analytics & Engagement Tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CASE STUDIES / PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-20 bg-slate-900 text-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-sm font-bold uppercase tracking-widest text-pink-400">Proven Track Record</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1">
+                        Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-pink-400 to-orange-400">Case Studies</span>
+                    </h2>
+                    <p class="text-slate-400 mt-2 max-w-xl">
+                        Real numbers, real growth. Explore how BONY's data-backed strategies delivered measurable results across diverse industries.
+                    </p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:-translate-y-0.5 transition-all">All Projects</button>
+                    <button data-filter="meta" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:-translate-y-0.5 transition-all">Meta Ads</button>
+                    <button data-filter="seo" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:-translate-y-0.5 transition-all">SEO Growth</button>
+                    <button data-filter="funnel" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:-translate-y-0.5 transition-all">Lead Gen & Funnel</button>
+                </div>
+            </div>
+
+            <!-- Case Studies Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="case-studies-grid">
+                
+                <!-- Case Study 1 -->
+                <div data-cursor-text="View" class="case-card bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-indigo-400 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/20 transition-all duration-300 group" data-category="meta">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x350/4F46E5/FFFFFF?text=4.2x+ROAS+E-Commerce" onerror="this.src='https://placehold.co/600x350/4F46E5/FFFFFF?text=Meta+Ads+Case+Study'" alt="E-Commerce Meta Ads Case Study" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-indigo-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold shadow">Meta Ads • E-Commerce</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-white group-hover:text-indigo-300 transition-colors mb-2">Scaling Fashion E-Commerce Store to 4.2x ROAS</h3>
+                            <p class="text-slate-400 text-sm mb-6">
+                                Restructured Meta ad account using Advantage+ Shopping, UGC video creatives, and dynamic retargeting funnels.
+                            </p>
+                            <!-- Key Stats Highlight -->
+                            <div class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 group-hover:border-indigo-500/50 transition-colors text-center mb-6">
+                                <div>
+                                    <p class="font-display font-extrabold text-lg text-emerald-400">4.2x</p>
+                                    <p class="text-[11px] text-slate-400">ROAS</p>
+                                </div>
+                                <div class="border-x border-slate-700">
+                                    <p class="font-display font-extrabold text-lg text-pink-400">-38%</p>
+                                    <p class="text-[11px] text-slate-400">Cost / Purchase</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-extrabold text-lg text-amber-400">$48K+</p>
+                                    <p class="text-[11px] text-slate-400">90-Day Sales</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openCaseModal(0)" class="w-full py-3 rounded-xl bg-slate-700 group-hover:bg-indigo-600 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>View Full Case Study</span>
+                            <i class="fas fa-arrow-up-right-from-square text-xs group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div data-cursor-text="View" class="case-card bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/20 transition-all duration-300 group" data-category="seo">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x350/0D9488/FFFFFF?text=%2B215%25+Organic+Traffic" onerror="this.src='https://placehold.co/600x350/0D9488/FFFFFF?text=SEO+Growth+Case+Study'" alt="SEO Organic Growth Case Study" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-emerald-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold shadow">SEO • Real Estate & Local</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition-colors mb-2">215% Organic Traffic Surge in 6 Months</h3>
+                            <p class="text-slate-400 text-sm mb-6">
+                                Complete technical SEO overhaul, local landing page clusters, and high-authority outreach for a real estate firm.
+                            </p>
+                            <!-- Key Stats Highlight -->
+                            <div class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 group-hover:border-emerald-500/50 transition-colors text-center mb-6">
+                                <div>
+                                    <p class="font-display font-extrabold text-lg text-emerald-400">+215%</p>
+                                    <p class="text-[11px] text-slate-400">Organic Traffic</p>
+                                </div>
+                                <div class="border-x border-slate-700">
+                                    <p class="font-display font-extrabold text-lg text-sky-400">42+</p>
+                                    <p class="text-[11px] text-slate-400">Top 3 Keywords</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-extrabold text-lg text-amber-400">3.1x</p>
+                                    <p class="text-[11px] text-slate-400">Inbound Leads</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openCaseModal(1)" class="w-full py-3 rounded-xl bg-slate-700 group-hover:bg-emerald-600 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>View Full Case Study</span>
+                            <i class="fas fa-arrow-up-right-from-square text-xs group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div data-cursor-text="View" class="case-card bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-pink-400 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/20 transition-all duration-300 group" data-category="funnel">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x350/EC4899/FFFFFF?text=1%2C450%2B+Qualified+Leads" onerror="this.src='https://placehold.co/600x350/EC4899/FFFFFF?text=Lead+Generation+Funnel'" alt="Lead Generation Funnel Case Study" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-pink-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-pink-600 text-white text-xs font-bold shadow">Google Ads + Email • Service</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-white group-hover:text-pink-300 transition-colors mb-2">1,450+ High-Intent Leads via Google & Email</h3>
+                            <p class="text-slate-400 text-sm mb-6">
+                                Built high-converting landing pages paired with Google Search Ads and a 7-day automated email nurture sequence.
+                            </p>
+                            <!-- Key Stats Highlight -->
+                            <div class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 group-hover:border-pink-500/50 transition-colors text-center mb-6">
+                                <div>
+                                    <p class="font-display font-extrabold text-lg text-pink-400">1,450+</p>
+                                    <p class="text-[11px] text-slate-400">Qualified Leads</p>
+                                </div>
+                                <div class="border-x border-slate-700">
+                                    <p class="font-display font-extrabold text-lg text-emerald-400">28%</p>
+                                    <p class="text-[11px] text-slate-400">Conv. Rate</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-extrabold text-lg text-amber-400">4.6x</p>
+                                    <p class="text-[11px] text-slate-400">Campaign ROI</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openCaseModal(2)" class="w-full py-3 rounded-xl bg-slate-700 group-hover:bg-pink-600 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>View Full Case Study</span>
+                            <i class="fas fa-arrow-up-right-from-square text-xs group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CLIENT REVIEWS / TESTIMONIALS SECTION -->
+    <section id="reviews" class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold uppercase tracking-widest text-indigo-600">Client Testimonials</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                    Trusted by Founders & <span class="gradient-text">Business Owners</span>
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    See what clients say about working with BONY across Meta Ads, SEO, and full-funnel growth campaigns.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="hover-card-lift rounded-3xl p-8 bg-slate-50 hover:bg-white border border-slate-100 hover:border-indigo-300 shadow-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4 space-x-1 group-hover:scale-105 origin-left transition-transform">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed mb-6">
+                            "BONY completely transformed our Meta Ads performance. Within 60 days, our ROAS jumped from 1.6x to 4.2x while cutting our cost per acquisition by nearly 40%. Hands down the best marketer we've hired."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-200/70">
+                        <div class="w-11 h-11 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center group-hover:scale-110 transition-transform">SR</div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-slate-900">Sarah Reynolds</h4>
+                            <p class="text-xs text-slate-500">Founder, LuxeWear Apparel (E-Commerce)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="hover-card-lift rounded-3xl p-8 bg-gradient-to-br from-indigo-50 via-white to-pink-50 border border-indigo-100 hover:border-pink-400 shadow-md flex flex-col justify-between group">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4 space-x-1 group-hover:scale-105 origin-left transition-transform">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed mb-6">
+                            "We struggled for years to rank locally on Google. BONY audited our site, fixed technical bottlenecks, and built an SEO content roadmap that more than doubled our organic traffic and daily property inquiries."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-indigo-100">
+                        <div class="w-11 h-11 rounded-full bg-pink-600 text-white font-bold flex items-center justify-center group-hover:scale-110 transition-transform">MK</div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-slate-900">Marcus Klein</h4>
+                            <p class="text-xs text-slate-500">Managing Director, PrimeNest Realty</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="hover-card-lift rounded-3xl p-8 bg-slate-50 hover:bg-white border border-slate-100 hover:border-emerald-300 shadow-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4 space-x-1 group-hover:scale-105 origin-left transition-transform">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed mb-6">
+                            "BONY understands every piece of the puzzle—from Google Search Ads to automated email flows. Our lead quality skyrocketed and our sales calendar stays booked week after week."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-200/70">
+                        <div class="w-11 h-11 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center group-hover:scale-110 transition-transform">TA</div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-slate-900">Tariq Ahmed</h4>
+                            <p class="text-xs text-slate-500">CEO, NovaScale Digital Solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BLOG / MARKETING INSIGHTS SECTION -->
+    <section id="blog" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-sm font-bold uppercase tracking-widest text-orange-500">Growth Insights</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                        Latest Articles & <span class="gradient-text">Playbooks</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-slate-500 max-w-md">
+                    Actionable tips on Meta Ads scaling, SEO updates, and conversion optimization written by BONY.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog 1 -->
+                <article data-cursor-text="Read" class="hover-card-lift bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:border-indigo-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="https://placehold.co/600x350/4F46E5/FFFFFF?text=Meta+Ads+Scaling+Guide" onerror="this.src='https://placehold.co/600x350/4F46E5/FFFFFF?text=Meta+Ads+Guide'" alt="Meta Ads Scaling Guide" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-indigo-600 text-xs font-bold shadow-xs">Meta Ads</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-xs text-slate-400 font-medium mb-2">5 Min Read • Strategy</p>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                                How to Structure Meta Ads in 2026 for Consistent 4x+ ROAS
+                            </h3>
+                            <p class="text-slate-600 text-sm line-clamp-3">
+                                Discover why broad targeting combined with high-velocity creative testing outperforms complex interest stacking every single time.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openBlogModal(0)" class="text-sm font-bold text-indigo-600 group-hover:text-pink-600 inline-flex items-center gap-1.5 transition-colors">
+                            <span>Read Full Article</span>
+                            <i class="fas fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Blog 2 -->
+                <article data-cursor-text="Read" class="hover-card-lift bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:border-emerald-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="https://placehold.co/600x350/0D9488/FFFFFF?text=SEO+Traffic+Blueprint" onerror="this.src='https://placehold.co/600x350/0D9488/FFFFFF?text=SEO+Blueprint'" alt="SEO Traffic Blueprint" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-emerald-600 text-xs font-bold shadow-xs">SEO</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-xs text-slate-400 font-medium mb-2">6 Min Read • Organic Growth</p>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                                The Topic Cluster SEO Blueprint That Doubled Client Traffic
+                            </h3>
+                            <p class="text-slate-600 text-sm line-clamp-3">
+                                Learn how to build topical authority, satisfy search intent, and capture high-converting buyer keywords without wasting budget.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openBlogModal(1)" class="text-sm font-bold text-emerald-600 group-hover:text-indigo-600 inline-flex items-center gap-1.5 transition-colors">
+                            <span>Read Full Article</span>
+                            <i class="fas fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Blog 3 -->
+                <article data-cursor-text="Read" class="hover-card-lift bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:border-pink-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="https://placehold.co/600x350/EC4899/FFFFFF?text=Email+%26+Funnel+Secrets" onerror="this.src='https://placehold.co/600x350/EC4899/FFFFFF?text=Email+Funnels'" alt="Email and Funnel Secrets" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-pink-600 text-xs font-bold shadow-xs">Email & Funnels</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-xs text-slate-400 font-medium mb-2">4 Min Read • Retention</p>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-pink-600 transition-colors">
+                                5 Automated Email Flows Every Brand Needs to Maximize LTV
+                            </h3>
+                            <p class="text-slate-600 text-sm line-clamp-3">
+                                Stop leaving money on the table. Set up welcome, abandoned checkout, and post-purchase flows that convert on autopilot.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openBlogModal(2)" class="text-sm font-bold text-pink-600 group-hover:text-indigo-600 inline-flex items-center gap-1.5 transition-colors">
+                            <span>Read Full Article</span>
+                            <i class="fas fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 text-white p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-pink-500/30 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-indigo-500/30 rounded-full blur-3xl"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+                    <!-- Left Contact Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-pink-300 text-xs font-bold uppercase tracking-wider">
+                            Let's Scale Together
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+                            Ready to Grow Your Business with <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-pink-400">BONY</span>?
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Tell me about your business goals, target niche, and current challenges. I'll get back to you within 24 hours with a tailored growth roadmap.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-amber-400">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Client Base</p>
+                                    <p class="text-sm font-bold">Worldwide • All Industries & Niches</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-emerald-400">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Core Focus</p>
+                                    <p class="text-sm font-bold">SEO, Meta Ads, Google Ads & Funnels</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="pt-4">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Follow & Connect</p>
+                            <div class="flex items-center space-x-3">
+                                <a href="https://www.facebook.com/bfbony222" target="_blank" rel="noopener noreferrer" class="social-pop w-11 h-11 rounded-xl bg-white/10 hover:bg-blue-600 flex items-center justify-center text-white" aria-label="Facebook">
+                                    <i class="fab fa-facebook-f text-lg"></i>
+                                </a>
+                                <a href="https://youtube.com/@bonysvlog?si=ibxDyGNZ4vuJmdRY" target="_blank" rel="noopener noreferrer" class="social-pop w-11 h-11 rounded-xl bg-white/10 hover:bg-red-600 flex items-center justify-center text-white" aria-label="YouTube">
+                                    <i class="fab fa-youtube text-lg"></i>
+                                </a>
+                                <a href="#" onclick="showToast('LinkedIn profile link coming soon!'); return false;" class="social-pop w-11 h-11 rounded-xl bg-white/10 hover:bg-sky-600 flex items-center justify-center text-white" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in text-lg"></i>
+                                </a>
+                                <a href="#" onclick="showToast('Instagram profile link coming soon!'); return false;" class="social-pop w-11 h-11 rounded-xl bg-white/10 hover:bg-pink-600 flex items-center justify-center text-white" aria-label="Instagram">
+                                    <i class="fab fa-instagram text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="bg-white rounded-3xl p-6 sm:p-8 text-slate-800 shadow-xl space-y-5">
+                            <h3 class="font-display font-bold text-xl text-slate-900">Send a Project Inquiry</h3>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Your Name *</label>
+                                    <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Email Address *</label>
+                                    <input type="email" id="email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="service" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Service Needed</label>
+                                    <select id="service" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition-all">
+                                        <option value="Meta Ads">Meta Ads (Facebook & Instagram)</option>
+                                        <option value="SEO">Search Engine Optimization (SEO)</option>
+                                        <option value="Google Ads">Google Ads (Search & Shopping)</option>
+                                        <option value="Content & Email">Content & Email Marketing</option>
+                                        <option value="Social Media">Social Media Management</option>
+                                        <option value="Full-Stack Growth">Full-Stack Growth Strategy</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="niche" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Business Industry / Niche</label>
+                                    <input type="text" id="niche" placeholder="e.g., E-commerce, Real Estate, Local" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Project Details & Goals *</label>
+                                <textarea id="message" rows="4" required placeholder="Tell BONY about your website, target audience, and revenue goals..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-glow group w-full py-4 rounded-2xl gradient-bg text-white font-bold text-base shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <span>Send Message to BONY</span>
+                                <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl gradient-bg flex items-center justify-center text-white font-display font-extrabold text-lg">
+                    B
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg text-white tracking-wide">BONY<span class="text-pink-500">.</span></span>
+                    <p class="text-xs text-slate-500">Digital Marketing Strategist • SEO Specialist • Meta Ads Expert</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold">
+                <a href="#home" class="nav-link hover:text-white transition-colors">Home</a>
+                <a href="#about" class="nav-link hover:text-white transition-colors">About</a>
+                <a href="#services" class="nav-link hover:text-white transition-colors">Services</a>
+                <a href="#portfolio" class="nav-link hover:text-white transition-colors">Case Studies</a>
+                <a href="#reviews" class="nav-link hover:text-white transition-colors">Reviews</a>
+                <a href="#blog" class="nav-link hover:text-white transition-colors">Blog</a>
+                <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="https://www.facebook.com/bfbony222" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-pop w-9 h-9 rounded-full bg-slate-900 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fab fa-facebook-f text-sm"></i>
+                </a>
+                <a href="https://youtube.com/@bonysvlog?si=ibxDyGNZ4vuJmdRY" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-pop w-9 h-9 rounded-full bg-slate-900 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fab fa-youtube text-sm"></i>
+                </a>
+                <a href="#" onclick="showToast('LinkedIn profile link coming soon!'); return false;" aria-label="LinkedIn" class="social-pop w-9 h-9 rounded-full bg-slate-900 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fab fa-linkedin-in text-sm"></i>
+                </a>
+                <a href="#" onclick="showToast('Instagram profile link coming soon!'); return false;" aria-label="Instagram" class="social-pop w-9 h-9 rounded-full bg-slate-900 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fab fa-instagram text-sm"></i>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-900 text-center text-xs text-slate-500">
+            &copy; 2026 <strong class="text-slate-300">BONY</strong>. All Rights Reserved. Crafted for High-Growth Brands Worldwide.
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE MODAL (For Case Studies & Blog Posts) -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-pink-100 text-slate-600 hover:text-pink-600 flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-3">Case Study</span>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl text-slate-900 mb-4">Title</h3>
+            <div id="modal-body" class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed"></div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Close</button>
+                <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl gradient-bg text-white font-semibold text-sm shadow">Work with BONY</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST NOTIFICATION (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                <i class="fas fa-check"></i>
+            </div>
+            <p id="toast-message" class="text-sm font-medium">Message sent successfully!</p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERACTIVITY -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const caseCards = document.querySelectorAll('.case-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-indigo-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-indigo-600', 'text-white');
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                caseCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Case Study & Blog Modal Data
+        const caseStudiesData = [
+            {
+                tag: "Meta Ads • E-Commerce Case Study",
+                title: "Scaling Fashion E-Commerce Store to 4.2x ROAS",
+                body: `
+                    <p><strong>The Challenge:</strong> The brand was struggling with rising CPMs and stagnant 1.6x ROAS due to fragmented ad sets and fatigued static creatives.</p>
+                    <p><strong>BONY's Strategy:</strong> Implemented server-side Meta CAPI tracking, consolidated campaigns using Advantage+ Shopping, launched 12 high-hook UGC video variations, and deployed dynamic catalog retargeting.</p>
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-slate-800 font-semibold">
+                        Key Results in 90 Days: 4.2x Blended ROAS • 38% Reduction in Cost Per Purchase • $48,500+ in Attributed Revenue.
+                    </div>
+                `
+            },
+            {
+                tag: "SEO Growth • Real Estate & Local Case Study",
+                title: "215% Organic Traffic Surge in 6 Months",
+                body: `
+                    <p><strong>The Challenge:</strong> Heavy reliance on paid leads with almost zero organic visibility for high-intent local property keywords.</p>
+                    <p><strong>BONY's Strategy:</strong> Fixed 140+ technical crawl & Core Web Vitals issues, built 25 location-specific landing pages, optimized Google Business Profile, and published topic-cluster buyer guides.</p>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-slate-800 font-semibold">
+                        Key Results in 6 Months: +215% Organic Traffic • 42+ Keywords Ranked in Google Top 3 • 3.1x Increase in Inbound Calls.
+                    </div>
+                `
+            },
+            {
+                tag: "Google Ads + Email • Lead Generation Funnel",
+                title: "1,450+ High-Intent Leads via Google & Email",
+                body: `
+                    <p><strong>The Challenge:</strong> Low landing page conversion rates (under 6%) and zero follow-up automation for warm prospects.</p>
+                    <p><strong>BONY's Strategy:</strong> Built a fast, persuasive lead-capture landing page, launched exact-match Google Search campaigns with tight negative keyword lists, and automated a 7-day value-driven email sequence.</p>
+                    <div class="p-4 rounded-2xl bg-pink-50 border border-pink-100 text-slate-800 font-semibold">
+                        Key Results: 1,450+ Qualified Leads • 28% Landing Page Conversion Rate • 4.6x Overall Return on Investment.
+                    </div>
+                `
+            }
+        ];
+
+        const blogPostsData = [
+            {
+                tag: "Meta Ads Playbook • By BONY",
+                title: "How to Structure Meta Ads in 2026 for Consistent 4x+ ROAS",
+                body: `
+                    <p>Modern Meta advertising rewards account simplification and creative diversity. Instead of splitting your budget across dozens of tiny interest groups, consolidate your prospecting into Broad and Advantage+ campaigns.</p>
+                    <p><strong>3 Core Pillars BONY Uses:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Creative as Targeting:</strong> Test 3 distinct visual hooks in the first 3 seconds of every video ad.</li>
+                        <li><strong>Clean Signal Data:</strong> Pair Meta Pixel with Conversions API (CAPI) so the algorithm optimizes for real buyers.</li>
+                        <li><strong>Profit-First Scaling:</strong> Scale winning ad sets vertically by 20% every 48 hours without resetting the learning phase.</li>
+                    </ul>
+                `
+            },
+            {
+                tag: "SEO Strategy • By BONY",
+                title: "The Topic Cluster SEO Blueprint That Doubled Client Traffic",
+                body: `
+                    <p>Search engines no longer rank isolated keyword-stuffed pages. To win Page 1 rankings, your website needs comprehensive topical authority.</p>
+                    <p><strong>How to Build a Winning Cluster:</strong> Start with one comprehensive Pillar Page targeting a broad commercial keyword, then surround it with 8–12 supporting articles answering specific long-tail buyer questions, all internally linked with descriptive anchor text.</p>
+                `
+            },
+            {
+                tag: "Email & Retention • By BONY",
+                title: "5 Automated Email Flows Every Brand Needs to Maximize LTV",
+                body: `
+                    <p>Acquiring a new customer is 5x more expensive than retaining an existing one. Automated email flows generate revenue around the clock without extra ad spend.</p>
+                    <p><strong>Essential Flows:</strong> 1) Welcome Series with an irresistible first-order hook, 2) Browse Abandonment, 3) Cart Recovery (3-email sequence), 4) Post-Purchase Cross-Sell, and 5) 60-Day Win-Back Campaign.</p>
+                `
+            }
+        ];
+
+        const modal = document.getElementById('info-modal');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openCaseModal(index) {
+            const item = caseStudiesData[index];
+            modalTag.textContent = item.tag;
+            modalTitle.textContent = item.title;
+            modalBody.innerHTML = item.body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openBlogModal(index) {
+            const item = blogPostsData[index];
+            modalTag.textContent = item.tag;
+            modalTitle.textContent = item.title;
+            modalBody.innerHTML = item.body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // 4. Toast Notification Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // 5. Contact Form Submission Handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userName = document.getElementById('name').value.trim();
+            showToast(`Thank you, ${userName}! Your message has been sent to BONY.`);
+            this.reset();
+        });
+
+        // 6. Subtle 3D Tilt Interactive Hover on Profile Cards
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
+        // 7. Interactive Spotlight Glow on Cards (--mouse-x & --mouse-y)
+        document.querySelectorAll('.hover-card-lift, .case-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // 8. Dual-Layer Magnetic Cursor, Contextual Pill Badges, Magnetic Buttons & Particle Trail
+        (function initCustomCursorEffects() {
+            const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const dot = document.getElementById('cursor-dot');
+            const ring = document.getElementById('cursor-ring');
+            const label = document.getElementById('cursor-label');
+            const canvas = document.getElementById('cursor-particles');
+
+            if (!isFinePointer || !dot || !ring || !canvas) {
+                if (dot) dot.style.display = 'none';
+                if (ring) ring.style.display = 'none';
+                if (canvas) canvas.style.display = 'none';
+                return;
+            }
+
+            document.body.classList.add('custom-cursor-active');
+            dot.style.display = 'block';
+            ring.style.display = 'flex';
+            canvas.style.display = 'block';
+
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            // Cursor Physics State
+            let mouseX = -100, mouseY = -100;
+            let ringX = -100, ringY = -100;
+            let lastSpawnX = -100, lastSpawnY = -100;
+            let isVisible = false;
+
+            const brandColors = ['#4F46E5', '#EC4899', '#F97316', '#7C3AED'];
+            const particles = [];
+
+            function spawnParticles(x, y, count, speedScale = 1) {
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = (Math.random() * 1.6 + 0.4) * speedScale;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.3,
+                        size: Math.random() * 3.2 + 1.5,
+                        color: brandColors[Math.floor(Math.random() * brandColors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.025 + 0.02
+                    });
+                }
+            }
+
+            // Mouse Move Tracking & Sparkle Trail
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+
+                if (!isVisible) {
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    lastSpawnX = mouseX;
+                    lastSpawnY = mouseY;
+                    isVisible = true;
+                    dot.style.opacity = '1';
+                    ring.style.opacity = '1';
+                }
+
+                // Instant inner dot position
+                dot.style.left = `${mouseX}px`;
+                dot.style.top = `${mouseY}px`;
+
+                // Spawn subtle sparkles on fast movement
+                const dist = Math.hypot(mouseX - lastSpawnX, mouseY - lastSpawnY);
+                if (dist > 18) {
+                    spawnParticles(mouseX, mouseY, dist > 55 ? 2 : 1, 0.85);
+                    lastSpawnX = mouseX;
+                    lastSpawnY = mouseY;
+                }
+            });
+
+            // Hide cursor when leaving viewport
+            document.addEventListener('mouseleave', () => {
+                isVisible = false;
+                dot.style.opacity = '0';
+                ring.style.opacity = '0';
+            });
+
+            // Click Shrink & Soft Particle Burst
+            window.addEventListener('mousedown', (e) => {
+                ring.classList.add('cursor-click');
+                dot.classList.add('cursor-click');
+                spawnParticles(e.clientX, e.clientY, 10, 2.2);
+            });
+
+            window.addEventListener('mouseup', () => {
+                ring.classList.remove('cursor-click');
+                dot.classList.remove('cursor-click');
+            });
+
+            // Contextual Badge & Hover Morph Detection via Event Delegation
+            document.addEventListener('mouseover', (e) => {
+                const badgeTarget = e.target.closest('[data-cursor-text]');
+                if (badgeTarget) {
+                    const text = badgeTarget.getAttribute('data-cursor-text');
+                    label.textContent = text;
+                    ring.classList.add('cursor-badge');
+                    ring.classList.remove('cursor-hover');
+                    dot.classList.add('cursor-badge');
+                    return;
+                }
+
+                const interactiveTarget = e.target.closest('a, button, input, select, textarea, .hover-card-lift, .tilt-card, [role="button"]');
+                if (interactiveTarget) {
+                    ring.classList.remove('cursor-badge');
+                    dot.classList.remove('cursor-badge');
+                    ring.classList.add('cursor-hover');
+                    dot.classList.add('cursor-hover');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const badgeTarget = e.target.closest('[data-cursor-text]');
+                const relatedBadge = e.relatedTarget && e.relatedTarget.closest('[data-cursor-text]');
+                if (badgeTarget && !relatedBadge) {
+                    ring.classList.remove('cursor-badge');
+                    dot.classList.remove('cursor-badge');
+                }
+
+                const interactiveTarget = e.target.closest('a, button, input, select, textarea, .hover-card-lift, .tilt-card, [role="button"]');
+                const relatedInteractive = e.relatedTarget && e.relatedTarget.closest('a, button, input, select, textarea, .hover-card-lift, .tilt-card, [role="button"]');
+                if (interactiveTarget && !relatedInteractive) {
+                    ring.classList.remove('cursor-hover');
+                    dot.classList.remove('cursor-hover');
+                }
+            });
+
+            // Magnetic Pull Effect on Primary CTA Buttons & Social Icons
+            document.querySelectorAll('.btn-glow, .social-pop').forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    const deltaX = (e.clientX - centerX) * 0.25;
+                    const deltaY = (e.clientY - centerY) * 0.25;
+                    el.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(1.04)`;
+                });
+
+                el.addEventListener('mouseleave', () => {
+                    el.style.transform = '';
+                });
+            });
+
+            // Animation Loop for Smooth Spring Ring + Canvas Sparkles
+            function animateCursorAndParticles() {
+                // Spring interpolation for outer ring
+                ringX += (mouseX - ringX) * 0.18;
+                ringY += (mouseY - ringY) * 0.18;
+                ring.style.left = `${ringX}px`;
+                ring.style.top = `${ringY}px`;
+
+                // Render & update particles
+                ctx.clearRect(0, 0, width, height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= p.decay;
+                    p.size *= 0.97;
+
+                    if (p.alpha <= 0.02 || p.size <= 0.3) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animateCursorAndParticles);
+            }
+
+            animateCursorAndParticles();
+        })();
+
+        // 9. Interactive Spider Cursor Animation, Silk Web Line & Web Nodes
+        (function initSpiderCursorAnimation() {
+            const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const spiderWrapper = document.getElementById('spider-cursor-wrapper');
+            const spiderBodyGroup = document.getElementById('spider-body-group');
+            const webCanvas = document.getElementById('spider-web-canvas');
+            const toggleBtn = document.getElementById('spider-toggle-btn');
+            const toggleIcon = document.getElementById('spider-toggle-icon');
+            const toggleText = document.getElementById('spider-toggle-text');
+
+            if (!isFinePointer || !spiderWrapper || !spiderBodyGroup || !webCanvas) return;
+
+            let spiderEnabled = true;
+            let isPointerInside = false;
+
+            // Toggle Button Handler
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    spiderEnabled = !spiderEnabled;
+                    toggleBtn.setAttribute('aria-pressed', String(spiderEnabled));
+                    if (spiderEnabled) {
+                        toggleText.textContent = 'Spider: ON';
+                        toggleIcon.classList.remove('text-slate-400');
+                        toggleIcon.classList.add('text-pink-400');
+                        toggleBtn.classList.remove('opacity-75', 'border-slate-700');
+                        toggleBtn.classList.add('border-indigo-500/40');
+                        if (isPointerInside) spiderWrapper.classList.remove('spider-hidden');
+                        showToast('Spider Cursor Animation enabled!');
+                    } else {
+                        toggleText.textContent = 'Spider: OFF';
+                        toggleIcon.classList.remove('text-pink-400');
+                        toggleIcon.classList.add('text-slate-400');
+                        toggleBtn.classList.remove('border-indigo-500/40');
+                        toggleBtn.classList.add('opacity-75', 'border-slate-700');
+                        spiderWrapper.classList.add('spider-hidden');
+                        webCtx.clearRect(0, 0, webWidth, webHeight);
+                        webNodes.length = 0;
+                        showToast('Spider Cursor Animation paused.');
+                    }
+                });
+            }
+
+            const webCtx = webCanvas.getContext('2d');
+            let webWidth = webCanvas.width = window.innerWidth;
+            let webHeight = webCanvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                webWidth = webCanvas.width = window.innerWidth;
+                webHeight = webCanvas.height = window.innerHeight;
+            });
+
+            // Target cursor position & current spider position
+            let targetX = window.innerWidth * 0.5;
+            let targetY = window.innerHeight * 0.4;
+            let spiderX = targetX - 70;
+            let spiderY = targetY + 45;
+            let currentAngle = -Math.PI / 4;
+            let legPhase = 0;
+            let lastNodeTime = 0;
+
+            // Web nodes spawned subtly on movement or click
+            const webNodes = [];
+            const MAX_WEB_NODES = 14;
+
+            // Leg element references & neutral swing parameters
+            const legConfigs = [
+                { el: document.getElementById('leg-l1'), phaseOffset: 0, amp: 14, dir: 1 },
+                { el: document.getElementById('leg-l2'), phaseOffset: Math.PI * 0.65, amp: 12, dir: -1 },
+                { el: document.getElementById('leg-l3'), phaseOffset: Math.PI * 1.25, amp: 12, dir: 1 },
+                { el: document.getElementById('leg-l4'), phaseOffset: Math.PI * 1.85, amp: 14, dir: -1 },
+                { el: document.getElementById('leg-r1'), phaseOffset: Math.PI, amp: 14, dir: -1 },
+                { el: document.getElementById('leg-r2'), phaseOffset: Math.PI * 1.65, amp: 12, dir: 1 },
+                { el: document.getElementById('leg-r3'), phaseOffset: Math.PI * 0.25, amp: 12, dir: -1 },
+                { el: document.getElementById('leg-r4'), phaseOffset: Math.PI * 0.85, amp: 14, dir: 1 }
+            ];
+
+            function addWebNode(x, y, burst = false) {
+                if (!spiderEnabled) return;
+                webNodes.push({
+                    x,
+                    y,
+                    radius: burst ? 4.2 : 2.5,
+                    alpha: burst ? 0.78 : 0.42,
+                    decay: burst ? 0.008 : 0.0055,
+                    pulsePhase: Math.random() * Math.PI * 2
+                });
+                if (webNodes.length > MAX_WEB_NODES) {
+                    webNodes.shift();
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+                if (!isPointerInside) {
+                    isPointerInside = true;
+                    spiderX = targetX - 65;
+                    spiderY = targetY + 40;
+                }
+                if (spiderEnabled) {
+                    spiderWrapper.classList.remove('spider-hidden');
+                    const now = performance.now();
+                    if (now - lastNodeTime > 260) {
+                        addWebNode(spiderX, spiderY, false);
+                        lastNodeTime = now;
+                    }
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                isPointerInside = false;
+                spiderWrapper.classList.add('spider-hidden');
+            });
+
+            // Spawn a subtle web anchor node & radial silk strands on click
+            window.addEventListener('click', (e) => {
+                if (!spiderEnabled || !isPointerInside) return;
+                addWebNode(e.clientX, e.clientY, true);
+                addWebNode(spiderX, spiderY, false);
+            });
+
+            // Shortest angular difference helper (-PI to PI)
+            function normalizeAngleDiff(target, current) {
+                let diff = (target - current + Math.PI) % (Math.PI * 2) - Math.PI;
+                if (diff < -Math.PI) diff += Math.PI * 2;
+                return diff;
+            }
+
+            function updateLegs(speedRatio, timeSec) {
+                // When moving, scuttle legs briskly; when idle, gentle micro-adjustment
+                const stepSpeed = speedRatio > 0.08 ? 0.24 + speedRatio * 0.22 : 0.03;
+                legPhase += stepSpeed;
+
+                legConfigs.forEach((cfg) => {
+                    if (!cfg.el) return;
+                    const effectiveAmp = speedRatio > 0.08
+                        ? cfg.amp * Math.min(1, 0.35 + speedRatio * 0.85)
+                        : 2.2;
+                    const angleDeg = Math.sin(legPhase + cfg.phaseOffset) * effectiveAmp * cfg.dir;
+                    const idleTwitch = speedRatio <= 0.08 ? Math.sin(timeSec * 2 + cfg.phaseOffset) * 1.2 : 0;
+                    cfg.el.style.transform = `rotate(${(angleDeg + idleTwitch).toFixed(2)}deg)`;
+                });
+
+                // Toggle idle breathing class when nearly stopped
+                if (speedRatio < 0.08) {
+                    spiderBodyGroup.classList.add('spider-idle-breathe');
+                } else {
+                    spiderBodyGroup.classList.remove('spider-idle-breathe');
+                }
+            }
+
+            function renderSilkWeb(spiderPosX, spiderPosY, cursorPosX, cursorPosY, speedRatio, timeSec) {
+                webCtx.clearRect(0, 0, webWidth, webHeight);
+                if (!spiderEnabled || !isPointerInside) return;
+
+                // 1. Draw subtle web nodes & connecting threads between nearby nodes
+                for (let i = 0; i < webNodes.length; i++) {
+                    const node = webNodes[i];
+                    node.alpha -= node.decay;
+                    node.pulsePhase += 0.05;
+
+                    if (node.alpha <= 0.01) {
+                        webNodes.splice(i, 1);
+                        i--;
+                        continue;
+                    }
+
+                    // Subtle thread connecting adjacent web nodes
+                    if (i > 0) {
+                        const prev = webNodes[i - 1];
+                        const dist = Math.hypot(node.x - prev.x, node.y - prev.y);
+                        if (dist < 260) {
+                            webCtx.save();
+                            webCtx.beginPath();
+                            webCtx.moveTo(prev.x, prev.y);
+                            webCtx.lineTo(node.x, node.y);
+                            webCtx.strokeStyle = `rgba(139, 92, 246, ${Math.min(node.alpha, prev.alpha) * 0.28})`;
+                            webCtx.lineWidth = 1;
+                            webCtx.setLineDash([3, 4]);
+                            webCtx.stroke();
+                            webCtx.restore();
+                        }
+                    }
+
+                    // Draw web node hub + tiny radial filaments
+                    const pulseR = node.radius + Math.sin(node.pulsePhase) * 0.7;
+                    webCtx.save();
+                    webCtx.globalAlpha = Math.max(0, node.alpha);
+
+                    // Tiny cross/radial filaments
+                    webCtx.strokeStyle = 'rgba(236, 72, 153, 0.35)';
+                    webCtx.lineWidth = 0.85;
+                    for (let k = 0; k < 4; k++) {
+                        const a = (Math.PI / 4) * k + node.pulsePhase * 0.15;
+                        webCtx.beginPath();
+                        webCtx.moveTo(node.x - Math.cos(a) * 9, node.y - Math.sin(a) * 9);
+                        webCtx.lineTo(node.x + Math.cos(a) * 9, node.y + Math.sin(a) * 9);
+                        webCtx.stroke();
+                    }
+
+                    // Node dot
+                    webCtx.beginPath();
+                    webCtx.arc(node.x, node.y, pulseR, 0, Math.PI * 2);
+                    webCtx.fillStyle = '#EC4899';
+                    webCtx.fill();
+                    webCtx.restore();
+                }
+
+                // 2. Dynamic Silk Web Line connecting Spider to Cursor
+                const dx = cursorPosX - spiderPosX;
+                const dy = cursorPosY - spiderPosY;
+                const distance = Math.hypot(dx, dy);
+
+                if (distance > 6) {
+                    const midX = (spiderPosX + cursorPosX) * 0.5;
+                    const midY = (spiderPosY + cursorPosY) * 0.5;
+
+                    // Perpendicular normal for gentle silk tension/sag wave
+                    const nx = -dy / distance;
+                    const ny = dx / distance;
+                    const sag = Math.min(22, distance * 0.08) * (1 - Math.min(1, speedRatio)) + Math.sin(timeSec * 4) * 2.2;
+                    const ctrlX = midX + nx * sag;
+                    const ctrlY = midY + ny * sag;
+
+                    const silkGrad = webCtx.createLinearGradient(spiderPosX, spiderPosY, cursorPosX, cursorPosY);
+                    silkGrad.addColorStop(0, 'rgba(236, 72, 153, 0.72)');
+                    silkGrad.addColorStop(0.5, 'rgba(124, 58, 237, 0.55)');
+                    silkGrad.addColorStop(1, 'rgba(79, 70, 229, 0.78)');
+
+                    webCtx.save();
+                    webCtx.beginPath();
+                    webCtx.moveTo(spiderPosX, spiderPosY);
+                    webCtx.quadraticCurveTo(ctrlX, ctrlY, cursorPosX, cursorPosY);
+                    webCtx.strokeStyle = silkGrad;
+                    webCtx.lineWidth = 1.65;
+                    webCtx.shadowColor = 'rgba(236, 72, 153, 0.35)';
+                    webCtx.shadowBlur = 6;
+                    webCtx.stroke();
+
+                    // Silk anchor highlight at cursor tip
+                    webCtx.beginPath();
+                    webCtx.arc(cursorPosX, cursorPosY, 2.6, 0, Math.PI * 2);
+                    webCtx.fillStyle = '#EC4899';
+                    webCtx.fill();
+                    webCtx.restore();
+                }
+            }
+
+            function animateSpider(nowMs) {
+                const timeSec = nowMs * 0.001;
+
+                if (spiderEnabled && isPointerInside) {
+                    // Keep spider slightly offset/trailing so it scuttles toward cursor without blocking clicks
+                    const offsetAngle = Math.atan2(spiderY - targetY, spiderX - targetX);
+                    const desiredDist = 42;
+                    const goalX = targetX + Math.cos(offsetAngle) * desiredDist;
+                    const goalY = targetY + Math.sin(offsetAngle) * desiredDist;
+
+                    const dx = goalX - spiderX;
+                    const dy = goalY - spiderY;
+                    const distToGoal = Math.hypot(dx, dy);
+
+                    // Smooth scuttle interpolation
+                    const followFactor = distToGoal > 120 ? 0.11 : 0.075;
+                    const prevX = spiderX;
+                    const prevY = spiderY;
+
+                    if (distToGoal > 4) {
+                        spiderX += dx * followFactor;
+                        spiderY += dy * followFactor;
+                    } else {
+                        // Subtle idle drift around anchor
+                        spiderX += Math.cos(timeSec * 1.4) * 0.25;
+                        spiderY += Math.sin(timeSec * 1.8) * 0.25;
+                    }
+
+                    const stepDist = Math.hypot(spiderX - prevX, spiderY - prevY);
+                    const speedRatio = Math.min(1, stepDist / 9);
+
+                    // Orient spider head (+Y in SVG is down, -Y is up; head is at y=26.5 so up is -PI/2)
+                    const lookAngle = Math.atan2(targetY - spiderY, targetX - spiderX) + Math.PI / 2;
+                    currentAngle += normalizeAngleDiff(lookAngle, currentAngle) * 0.14;
+
+                    const deg = (currentAngle * 180) / Math.PI;
+                    spiderWrapper.style.left = `${spiderX.toFixed(1)}px`;
+                    spiderWrapper.style.top = `${spiderY.toFixed(1)}px`;
+                    spiderWrapper.style.transform = `translate(-50%, -50%) rotate(${deg.toFixed(2)}deg)`;
+
+                    updateLegs(speedRatio, timeSec);
+                    renderSilkWeb(spiderX, spiderY, targetX, targetY, speedRatio, timeSec);
+                }
+
+                requestAnimationFrame(animateSpider);
+            }
+
+            requestAnimationFrame(animateSpider);
+        })();
+    </script>
+</body>
+</html>
